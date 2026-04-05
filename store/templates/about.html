@@ -1,0 +1,365 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<style>
+    .about-hero {
+        background: url('/static/images/about1.png') no-repeat center center/cover;
+        height: 450px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 20px;
+    }
+
+    .glass-box {
+        background: rgba(255, 255, 255, 0.25);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 15px;
+        padding: 40px;
+        max-width: 800px;
+        text-align: center;
+        color: #2d2d2d;
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    }
+
+    .glass-box h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+        letter-spacing: 1px;
+    }
+
+    .glass-box p {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        font-weight: 300;
+    }
+
+    .mission-section {
+        padding: 60px 20px;
+        text-align: center;
+        background-color: #fffafb;
+    }
+</style>
+
+<div class="about-hero">
+    <div class="glass-box">
+        <h1>The Art of Radiant Skin</h1>
+        <p>The legacy of timeless beauty and scientific precision, crafted for the modern connoisseur. We believe that skincare is more than a routine—it's an art form designed to reveal your inner glow.</p>
+    </div>
+</div>
+
+<div class="mission-section">
+    <h2 style="color: #ff4d94;">Our Mission</h2>
+    <p style="max-width: 600px; margin: 20px auto; color: #666;">
+        At Glowify, we merge nature's finest ingredients with advanced dermatological science 
+        to provide solutions that are as effective as they are luxurious.
+    </p>
+</div>
+<style>
+    /* 1. Main Container */
+    .about-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 80px 10%;
+        gap: 50px;
+        background-color: #fff; /* Clean white background */
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* 2. Left Side: Text Content */
+    .about-text {
+        flex: 1;
+        max-width: 550px;
+    }
+
+    .about-text h2 {
+        font-size: 28px;
+        color: #333;
+        margin-bottom: 20px;
+        font-weight: 600;
+    }
+
+    .about-text p {
+        font-size: 16px;
+        line-height: 1.6;
+        color: #555;
+        margin-bottom: 40px;
+    }
+
+    /* 3. Right Side: Image */
+    .about-image {
+        flex: 1;
+        text-align: right;
+    }
+
+    .about-image img {
+        width: 100%;
+        max-width: 600px;
+        display: block;
+        margin-left: auto;
+    }
+
+    /* 4. Responsive Design for Mobile */
+    @media (max-width: 992px) {
+        .about-container {
+            flex-direction: column;
+            text-align: center;
+            padding: 40px 5%;
+        }
+        .about-image {
+            text-align: center;
+            order: -1; /* Image appears first on mobile */
+        }
+        .about-text {
+            max-width: 100%;
+        }
+    }
+</style>
+
+<div class="about-container">
+    
+    <!-- Left: Content -->
+    <div class="about-text">
+        <h2>Our story</h2>
+        <p>
+            At Glowify, beauty is more than makeup — it's confidence, self-expression, and self-love. 
+            We create high-quality, skin-friendly cosmetics designed to enhance your natural glow. 
+            Every product is crafted with care, combining modern beauty trends with premium ingredients 
+            to deliver long-lasting results.
+        </p>
+
+        <h2>Our Mission</h2>
+        <p>
+            To make beauty accessible, empowering, and effortless for everyone. 
+            From bold lip shades to everyday essentials, our collections are designed to suit every skin tone and style. 
+            We believe that beauty should feel comfortable, look stunning, and inspire confidence.
+        </p>
+    </div>
+
+    <!-- Right: Image -->
+    <div class="about-image">
+        <!-- Save your image as 'about_models.png' in your static/images folder -->
+        <img src="{% static 'images/about2.png' %}" alt="Glowify Models">
+    </div>
+
+</div>
+<style>
+    .values-section {
+        padding: 60px 20px;
+        text-align: center;
+        background-color: #fff;
+    }
+
+    .values-section h2 {
+        font-size: 28px;
+        color: #333;
+        margin-bottom: 50px;
+        font-weight: 600;
+    }
+
+    .values-container {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        flex-wrap: wrap;
+    }
+
+    .value-card {
+        background-color: #ff3385; /* Bright Pink */
+        color: white;
+        width: 320px;
+        padding: 50px 30px;
+        /* The secret for the arched shape: Top corners are very round */
+        border-radius: 160px 160px 20px 20px; 
+        text-align: center;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease;
+    }
+
+    .value-card:hover {
+        transform: translateY(-10px);
+    }
+
+    .value-icon {
+        font-size: 40px;
+        margin-bottom: 20px;
+        display: block;
+    }
+
+    .value-card h3 {
+        font-size: 22px;
+        margin-bottom: 20px;
+        font-weight: 500;
+    }
+
+    .value-card p {
+        font-size: 14px;
+        line-height: 1.6;
+        opacity: 0.9;
+    }
+
+    /* Icon Placeholder Styles */
+    .icon-img {
+        width: 60px;
+        height: 60px;
+        margin-bottom: 15px;
+    }
+</style>
+
+<div class="values-section">
+    <h2>Our Core Values</h2>
+    
+    <div class="values-container">
+        
+        <!-- Card 1: Premium Quality -->
+        <div class="value-card">
+            <span class="value-icon">👑</span>
+            <h3>Premium Quality</h3>
+            <p>We create high-performance beauty products with carefully selected, skin-loving ingredients.</p>
+        </div>
+
+        <!-- Card 2: Empowered Confidence -->
+        <div class="value-card">
+            <span class="value-icon">❤️</span>
+            <h3>Empowered Confidence</h3>
+            <p>Our mission is to inspire confidence and celebrate individuality through every shade.</p>
+        </div>
+
+        <!-- Card 3: Ethical Beauty -->
+        <div class="value-card">
+            <span class="value-icon">🌿</span>
+            <h3>Ethical Beauty</h3>
+            <p>Cruelty-free, responsible, and committed to sustainable practices.</p>
+        </div>
+
+    </div>
+</div>
+<style>
+    /* 1. Meet the Founder Section */
+    .founder-section {
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 60px;
+        padding: 80px 10%;
+        background-color: #fff;
+    }
+
+    .founder-image {
+        flex: 1;
+        max-width: 400px;
+    }
+
+    .founder-image img {
+        width: 100%;
+        border-radius: 15px; /* Matches the rounded corners in your image */
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .founder-content {
+        flex: 1.5;
+        max-width: 650px;
+    }
+
+    .founder-content h2 {
+        font-size: 28px;
+        color: #333;
+        margin-bottom: 20px;
+        font-weight: 600;
+    }
+
+    .founder-content p {
+        font-size: 15px;
+        line-height: 1.7;
+        color: #555;
+        margin-bottom: 15px;
+    }
+
+    /* 2. Commitment Section (Pink Box) */
+    .commitment-outer {
+        padding: 40px 10% 80px 10%;
+        background-color: #fff;
+    }
+
+    .commitment-box {
+        background-color: #ffe6f0; /* Soft light pink background */
+        padding: 60px 40px;
+        border-radius: 20px;
+        text-align: center;
+    }
+
+    .commitment-box h2 {
+        font-size: 26px;
+        color: #333;
+        margin-bottom: 25px;
+        font-weight: 600;
+    }
+
+    .commitment-box p {
+        font-size: 15px;
+        line-height: 1.6;
+        color: #555;
+        max-width: 850px;
+        margin: 0 auto 35px auto;
+    }
+
+    /* 3. Sustainability Button */
+    .sustain-btn {
+        background-color: #ff3385; /* Bold Pink */
+        color: white;
+        border: none;
+        padding: 14px 45px;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.3s ease, transform 0.2s;
+        box-shadow: 0 4px 15px rgba(255, 51, 133, 0.3);
+    }
+
+    .sustain-btn:hover {
+        background-color: #e62e77;
+        transform: translateY(-2px);
+    }
+
+    /* Responsive for Tablets/Phones */
+    @media (max-width: 850px) {
+        .founder-section { flex-direction: column; align-items: center; text-align: center; }
+        .founder-image { margin-bottom: 30px; }
+    }
+</style>
+
+<!-- Meet the Founder -->
+<section class="founder-section">
+    <div class="founder-image">
+        <!-- Replace with your founder's image path -->
+        <img src="{% static 'images/business.png' %}" alt="Founder Elena">
+    </div>
+    <div class="founder-content">
+        <h2>Meet the Founder</h2>
+        <p>Behind every shade, there is a story.</p>
+        <p>Elena started this brand with a simple vision — to create beauty products that combine luxury, performance, and confidence. With a passion for skincare and makeup innovation, she believed that every woman deserves products that enhance natural beauty without compromise.</p>
+        <p>What began as a dream soon became a mission:</p>
+        <p>To design high-quality, cruelty-free cosmetics that empower individuals to express themselves fearlessly.</p>
+        <p>Her dedication to excellence, detail, and modern beauty trends continues to shape every product we create.</p>
+    </div>
+</section>
+
+<!-- Our Unwavering Commitment -->
+<section class="commitment-outer">
+    <div class="commitment-box">
+        <h2>Our Unwavering Commitment</h2>
+        <p>
+            At our core, we are dedicated to delivering beauty without compromise. 
+            We are committed to creating high-quality, skin-friendly products that combine innovation, safety, and performance. 
+            Every formula is thoughtfully developed to ensure comfort, long-lasting wear, and visible results.
+        </p>
+        <button class="sustain-btn">View Sustainability Report</button>
+    </div>
+</section>
+
+{% endblock %}

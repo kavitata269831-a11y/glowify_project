@@ -1,0 +1,166 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<style>
+    :root { --brand-pink: #ff2d8d; --text-dark: #333; --text-gray: #666; }
+    body { background-color: #fff; font-family: 'Segoe UI', sans-serif; }
+    
+    .success-container { 
+        max-width: 1100px; margin: 40px auto; padding: 20px; 
+        display: flex; gap: 40px; align-items: flex-start;
+    }
+    
+    /* Left Side: Order Details */
+    .order-details { flex: 1.5; }
+    .thank-you-title { font-weight: 700; margin-bottom: 25px; color: var(--text-dark); }
+    
+    .order-banner {
+        background: linear-gradient(135deg, #ff6eb4, #ff2d8d);
+        color: white; padding: 30px; border-radius: 15px; margin-bottom: 35px;
+        box-shadow: 0 4px 15px rgba(255, 45, 141, 0.2);
+    }
+    .order-banner h2 { margin: 8px 0; font-size: 1.6rem; letter-spacing: 0.5px; }
+    .order-date { font-size: 0.95rem; opacity: 0.9; margin-top: 15px; }
+
+    .billing-section h4 { border-bottom: 2px solid #f0f0f0; padding-bottom: 12px; margin-bottom: 20px; font-weight: 600; }
+    .info-grid { display: grid; grid-template-columns: 130px 1fr; gap: 12px; color: #444; line-height: 1.6; }
+    .info-label { font-weight: 600; color: var(--text-dark); }
+
+    /* Moving Truck & Road Animation */
+    .delivery-animation-box {
+        position: relative; width: 100%; height: 120px; 
+        background: #fff; border-radius: 12px; overflow: hidden;
+        margin-top: 30px; display: flex; align-items: center;
+    }
+
+    .road {
+        position: absolute; bottom: 25px; width: 200%; height: 3px;
+        background: repeating-linear-gradient(90deg, #ddd, #ddd 15px, transparent 15px, transparent 30px);
+        animation: moveRoad 0.8s linear infinite;
+    }
+
+    @keyframes moveRoad {
+        from { transform: translateX(0); }
+        to { transform: translateX(-30px); }
+    }
+
+    .truck-wrapper {
+        position: relative; z-index: 2; display: flex; align-items: center; gap: 20px;
+        animation: truckVibrate 0.3s ease-in-out infinite alternate;
+        padding-left: 10px;
+    }
+
+    .truck-icon { width: 75px; height: auto; filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.1)); }
+
+    @keyframes truckVibrate {
+        from { transform: translateY(0); }
+        to { transform: translateY(-2px); }
+    }
+
+    .delivery-text p { margin: 0; color: var(--text-gray); font-size: 0.9rem; }
+    .delivery-text strong { color: var(--text-dark); font-size: 1.05rem; display: block; margin: 2px 0; }
+
+    .track-btn {
+        background-color: var(--brand-pink); color: white; border: none;
+        padding: 14px 40px; border-radius: 30px; font-weight: bold;
+        margin-top: 30px; cursor: pointer; transition: 0.3s; text-decoration: none; display: inline-block;
+    }
+    .track-btn:hover { background-color: #e0247b; transform: translateY(-3px); box-shadow: 0 5px 15px rgba(224, 36, 123, 0.3); }
+
+    /* Right Side: Order Summary Card */
+    .order-summary-card {
+        flex: 1; background: white; padding: 30px; border-radius: 20px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.06); border: 1px solid #f5f5f5;
+    }
+    .summary-item { display: flex; gap: 15px; margin-bottom: 25px; padding-bottom: 20px; border-bottom: 1px solid #f8f8f8; }
+    .item-img { width: 70px; height: 70px; border-radius: 10px; object-fit: cover; background: #fafafa; border: 1px solid #eee; }
+    .item-info h5 { margin: 0 0 5px 0; font-size: 0.95rem; color: var(--text-dark); }
+    .item-info p { margin: 2px 0; font-size: 0.85rem; color: #888; }
+    
+    .price-row { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 0.95rem; color: var(--text-gray); }
+    .total-row { 
+        display: flex; justify-content: space-between; margin-top: 20px; 
+        padding-top: 20px; border-top: 2px solid #f0f0f0; 
+        font-weight: 700; font-size: 1.2rem; color: var(--text-dark);
+    }
+
+    @media (max-width: 900px) { .success-container { flex-direction: column; } .order-summary-card { width: 100%; box-sizing: border-box; } }
+</style>
+
+<div class="success-container">
+    <!-- Left Section -->
+    <div class="order-details">
+        <h1 class="thank-you-title">Thank you for Your Purchase !</h1>
+        
+        <div class="order-banner">
+            <h2>1. Order No #09872788</h2>
+            <h2>2. Order No #098727889</h2>
+            <div class="order-date">Feb 21, 2026 at 12:07 PM</div>
+        </div>
+
+        <div class="billing-section">
+            <h4>Billing Address:</h4>
+            <div class="info-grid">
+                <span class="info-label">Name</span> <span>: Narmatha</span>
+                <span class="info-label">Address</span> <span>: 123 Luxury lane, Tenkasi.</span>
+                <span class="info-label">Phone No</span> <span>: 1234567890</span>
+            </div>
+        </div>
+
+        <!-- Animated Delivery Section -->
+        <div class="delivery-animation-box">
+            <div class="truck-wrapper">
+                <img src="{% static 'images/truck.png' %}" class="truck-icon" alt="truck">
+
+                <div class="delivery-text">
+                    <p>Estimated Delivery</p>
+                    <strong>Thursday, March 03rd</strong>
+                    <p>via premium express courier</p>
+                </div>
+            </div>
+            <div class="road"></div>
+        </div>
+<a href="{% url 'store:track_order_general' %}" class="track-btn">Track Order</a>
+
+        
+
+
+    </div>
+
+    <!-- Right Section (Summary) -->
+    <div class="order-summary-card">
+        <h3 style="margin-bottom: 25px; font-weight: 600;">Order Summary</h3>
+        
+        <div class="summary-item">
+            <img src="{% static 'images/cart1.png' %}" class="item-img" alt="product">
+            <div class="item-info" style="flex-grow: 1;">
+                <h5>Cream Luxe Finish - Lipstick</h5>
+                <p>Shade : Rose Blush</p>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 5px;">
+                    <p style="margin:0;">Qty: 1</p>
+                    <span style="color: var(--text-dark); font-weight: 600;">Price: ₹749</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="summary-item">
+            <img src="{% static 'images/cart2.png' %}" class="item-img" alt="product">
+            <div class="item-info" style="flex-grow: 1;">
+                <h5>Cream Luxe Finish - Lipstick</h5>
+                <p>Shade : Ruby Desire</p>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 5px;">
+                    <p style="margin:0;">Qty: 1</p>
+                    <span style="color: var(--text-dark); font-weight: 600;">Price: ₹749</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="price-calculations">
+            <div class="price-row"><span>Subtotal</span><span>₹1,498</span></div>
+            <div class="price-row"><span>Estimated Shipping</span><span>₹100</span></div>
+            <div class="price-row"><span>GST</span><span>₹100</span></div>
+            <div class="total-row"><span>Total</span><span>₹1,698</span></div>
+        </div>
+    </div>
+</div>
+{% endblock %}

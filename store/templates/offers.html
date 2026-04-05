@@ -1,0 +1,330 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<style>
+    .slider-container {
+        position: relative;
+        max-width: 1000px; /* Adjust to your preference */
+        margin: auto;
+        overflow: hidden;
+    }
+    .slide {
+        display: none;
+        width: 100%;
+    }
+    .slide img {
+        width: 100%;
+        height: 400px;
+        display: block;
+    }
+    /* Navigation Buttons */
+    .prev, .next {
+        cursor: pointer;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        padding: 16px;
+        color: white;
+        font-weight: bold;
+        background-color: rgba(0,0,0,0.3);
+        border: none;
+    }
+    .next { right: 0; }
+</style>
+
+<div class="slider-container">
+    {% for slider in sliders %}
+    <div class="slide">
+        <img src="{{ slider.image.url }}" alt="Glowify Sale">
+    </div>
+    {% endfor %}
+
+    <button class="prev" onclick="changeSlide(-1)">&#10094;</button>
+    <button class="next" onclick="changeSlide(1)">&#10095;</button>
+</div>
+
+<script>
+    let slideIndex = 0;
+    const slides = document.getElementsByClassName("slide");
+
+    function showSlides(n) {
+        if (n >= slides.length) slideIndex = 0;
+        if (n < 0) slideIndex = slides.length - 1;
+        
+        for (let i = 0; i < slides.length; i++) {
+            slides[i].style.display = "none";
+        }
+        slides[slideIndex].style.display = "block";
+    }
+
+    function changeSlide(n) {
+        showSlides(slideIndex += n);
+    }
+
+    // Initialize first slide
+    showSlides(slideIndex);
+</script>
+<style>
+    /* 1. Layout: Single Row */
+    .product-row {
+        display: flex;
+        justify-content: center;
+        gap: 25px;
+        padding: 50px 20px;
+        font-family: 'Arial', sans-serif;
+    }
+
+    /* 2. Card Styling */
+    .product-card {
+        width: 300px;
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden; /* Keeps zoom contained */
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        text-align: center;
+        transition: transform 0.3s ease;
+    }
+
+    /* 3. Image Zoom Container */
+    .img-container {
+        width: 100%;
+        height: 280px;
+        overflow: hidden;
+    }
+
+    .img-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease; /* Smooth Zoom */
+    }
+
+    .product-card:hover .img-container img {
+        transform: scale(1.15); /* The Zoom Effect */
+    }
+
+    /* 4. Text Details */
+    .info {
+        padding: 15px;
+    }
+
+    .info h3 {
+        margin: 10px 0 5px;
+        font-size: 1.1rem;
+        color: #333;
+    }
+
+    .price {
+        font-weight: bold;
+        color: #ff4d94;
+        margin-bottom: 15px;
+    }
+
+    /* 5. Button Hover (White to Pink) */
+    .add-to-cart {
+        width: 80%;
+        margin-bottom: 20px;
+        padding: 10px;
+        border-radius: 10px;
+        border: 2px solid #ff4d94;
+        background-color: white; /* Start White */
+        color: #ff4d94;
+        font-weight: bold;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background-color 0.3s, color 0.3s;
+    }
+
+    .add-to-cart:hover {
+        background-color: #ff4d94; /* End Pink */
+        color: white;
+    }
+</style>
+
+<div class="product-row">
+    
+    <!-- Card 1 -->
+    <div class="product-card">
+        <div class="img-container">
+            <!-- Add your image path here -->
+            <img src="{% static 'images/pro1.png' %}" alt="Vitamin C Duo">
+        </div>
+        <div class="info">
+            <h3>Vitamin C+ SPF Duo</h3>
+            <p class="price">₹350</p>
+            <button class="add-to-cart">Add to Cart</button>
+        </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="product-card">
+        <div class="img-container">
+            <img src="{% static 'images/pro2.webp' %}" alt="Cleaning Oil">
+        </div>
+        <div class="info">
+            <h3>Cleaning Oil + Palm Set</h3>
+            <p class="price">₹350</p>
+            <button class="add-to-cart">Add to Cart</button>
+        </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="product-card">
+        <div class="img-container">
+            <img src="{% static 'images/pro3.png' %}" alt="Hyaluronic Mist">
+        </div>
+        <div class="info">
+            <h3>Hyaluronic Acid + Mist</h3>
+            <p class="price">₹350</p>
+            <button class="add-to-cart">Add to Cart</button>
+        </div>
+    </div>
+
+</div>
+<style>
+    .offers-page {
+        font-family: 'Poppins', sans-serif;
+        padding: 40px;
+        background-color: #fff;
+    }
+
+    /* 1. Exclusive Kit Section */
+    .exclusive-kit {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        max-width: 1100px;
+        margin: 0 auto 60px auto;
+    }
+
+    .kit-image {
+        flex: 1;
+    }
+
+    .kit-image img {
+        width: 100%;
+        border-radius: 20px;
+        display: block;
+    }
+
+    .kit-details {
+        flex: 1;
+    }
+
+    .kit-details h2 {
+        font-size: 28px;
+        color: #333;
+        margin-bottom: 15px;
+    }
+
+    .kit-details p {
+        color: #666;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+
+    .price-tag {
+        font-size: 24px;
+        margin-bottom: 25px;
+    }
+
+    .current-price { color: #e91e63; font-weight: bold; }
+    .old-price { color: #bbb; text-decoration: line-through; font-size: 18px; margin-left: 10px; }
+    .save-percent { color: #666; font-size: 16px; margin-left: 10px; }
+
+    .claim-btn {
+        background-color: #e91e63;
+        color: white;
+        border: none;
+        padding: 15px 40px;
+        border-radius: 12px;
+        font-size: 18px;
+        cursor: pointer;
+        width: 100%;
+        max-width: 350px;
+        transition: background 0.3s;
+    }
+
+    .claim-btn:hover { background-color: #c2185b; }
+
+    /* 2. Newsletter Section */
+    .newsletter-section {
+        background: linear-gradient(to right, #f06292, #ec407a);
+        padding: 40px;
+        border-radius: 15px;
+        text-align: center;
+        color: white;
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+
+    .newsletter-section h3 { font-size: 24px; margin-bottom: 10px; }
+    .newsletter-section p { font-size: 14px; margin-bottom: 25px; opacity: 0.9; }
+
+    .form-container {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .form-container input {
+        padding: 12px 20px;
+        border-radius: 10px;
+        border: none;
+        width: 350px;
+        outline: none;
+    }
+
+    .register-btn {
+        padding: 12px 40px;
+        border-radius: 10px;
+        border: none;
+        background-color: white;
+        color: #333;
+        font-weight: bold;
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+
+    .register-btn:hover { transform: scale(1.05); }
+
+    @media (max-width: 768px) {
+        .exclusive-kit { flex-direction: column; text-align: center; }
+        .form-container { flex-direction: column; align-items: center; }
+        .form-container input { width: 100%; }
+    }
+</style>
+
+<div class="offers-page">
+    <!-- Exclusive Kit Section -->
+    <div class="exclusive-kit">
+        <div class="kit-image">
+            <img src="{% static 'images/midnit_set.jpeg' %}" alt="Midnight Repair Set">
+        </div>
+        <div class="kit-details">
+            <h2>Exclusive Kit: The Midnight Repair Set</h2>
+            <p>A curated collection of our most powerful overnight treatments. Include a full size Retinol Serum, Silk eye mask, and Deep hydration night cream.</p>
+            
+            <div class="price-tag">
+                <span class="current-price">₹350</span>
+                <span class="old-price">₹500</span>
+                <span class="save-percent">Save 35 %</span>
+            </div>
+
+            <button class="claim-btn">Claim This Offer</button>
+        </div>
+    </div>
+
+    <!-- Newsletter Section -->
+    <div class="newsletter-section">
+        <h3>Join The Inner Circle</h3>
+        <p>Sign up to receive early access to new launches, exclusive offers and skincare tips.</p>
+        
+        <div class="form-container">
+            <input type="email" placeholder="Enter Your Email" required>
+            <button class="register-btn">Register</button>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

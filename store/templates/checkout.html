@@ -1,0 +1,175 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    /* Professional Checkout Layout */
+    .checkout-container {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 20px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        display: grid;
+        grid-template-columns: 1fr 350px; /* Split into Form and Summary */
+        gap: 30px;
+    }
+
+    @media (max-width: 768px) {
+        .checkout-container { grid-template-columns: 1fr; }
+    }
+
+    .card {
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        padding: 25px;
+        border: 1px solid #eee;
+    }
+
+    h3 { margin-top: 0; border-bottom: 2px solid #3399cc; padding-bottom: 10px; color: #333; }
+
+    /* Form Styling */
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; margin-bottom: 5px; font-weight: 600; color: #555; }
+    .form-control {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        box-sizing: border-box; /* Important for width */
+    }
+
+    /* Summary Styling */
+    .summary-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 0;
+        border-bottom: 1px dashed #eee;
+    }
+
+    .total-row {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 20px;
+        font-size: 1.3rem;
+        font-weight: bold;
+        color: #222;
+    }
+
+    .place-order-btn {
+        width: 100%;
+        background-color: #28a745;
+        color: white;
+        padding: 15px;
+        border: none;
+        border-radius: 6px;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 20px;
+        transition: 0.3s;
+    }
+
+    .place-order-btn:hover { background-color: #218838; }
+</style>
+
+<div class="checkout-container">
+    <!-- Left Side: Shipping Form -->
+    <div class="card">
+        <h3>Shipping Details</h3>
+        <form id="checkout-form">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="bill_name" class="form-control" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="text" id="bill_phone" class="form-control" placeholder="9876543210" required>
+            </div>
+            <div class="form-group">
+                <label>Address</label>
+                <input type="text" class="form-control" placeholder="Street, Apartment" required>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <div class="form-group">
+                    <label>City</label>
+                    <input type="text" class="form-control" placeholder="Chennai" required>
+                </div>
+                <div class="form-group">
+                    <label>Postal Code</label>
+                    <input type="text" class="form-control" placeholder="600001" required>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Right Side: Order Summary -->
+    <div class="card" style="height: fit-content;">
+        <div class="total-row">
+    <span>Total:</span>
+    <!-- Inga id="checkout-total" add pannunga -->
+    <span>₹<span id="checkout-total">0</span></span>
+</div>
+
+        {% for item in cart_items %}
+        <div class="summary-item">
+            <span>{{ item.product.name }} (x{{ item.quantity }})</span>
+            <span>₹{{ item.product.price }}</span>
+        </div>
+        {% endfor %}
+
+        <div class="total-row">
+            <span>Total:</span>
+            <span>₹{{ total }}</span>
+        </div>
+
+        <button id="rzp-button1" class="place-order-btn">Place Order</button>
+    </div>
+</div>
+<script>
+    function proceedToCheckout() {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let total = 0;
+    cart.forEach(item => {
+        total += item.price * item.quantity;
+    });
+
+    // Checkout page-ku total-ah anupuvom
+    window.location.href = "/checkout/?amt=" + total;
+}
+
+</script>
+
+<!-- Razorpay Integration -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+    var options = {
+        "key": "rzp_test_SZhXhByIWCA1sD", 
+    "amount": "{{ payment_amount }}", 
+        "currency": "INR",
+        "name": "Glow Beauty Store",
+        "description": "Payment for Order",
+        "order_id": "{{ payment.id }}", 
+        "handler": function (response){
+            window.location.href = "{% url 'store:payment_success' %}?payment_id=" + response.razorpay_payment_id;
+
+        },
+        "prefill": {
+            "name": document.getElementById('bill_name').value,
+            "contact": document.getElementById('bill_phone').value
+        },
+        "theme": { "color": "#3399cc" }
+    };
+    
+    var rzp1 = new Razorpay(options);
+    document.getElementById('rzp-button1').onclick = function(e){
+        // Basic Validation Check
+        if(document.getElementById('bill_name').value == ""){
+            alert("Please fill in your name");
+            return;
+        }
+        rzp1.open();
+        e.preventDefault();
+    }
+    
+</script>
+{% endblock %}

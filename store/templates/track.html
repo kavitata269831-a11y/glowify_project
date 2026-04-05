@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<style>
+        .container { display: flex; font-family: sans-serif; gap: 20px; padding: 20px; background: #fdfdfd; }
+        .main-card { flex: 2; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); overflow: hidden; background: white; }
+        .pink-header { background: linear-gradient(to right, #ff4d94, #ff80b3); color: white; padding: 15px; font-weight: bold; }
+        
+        /* Progress Bar */
+        .progress-container { display: flex; justify-content: space-between; padding: 40px 20px; position: relative; }
+        .step { text-align: center; flex: 1; z-index: 2; position: relative; }
+        .dot { width: 30px; height: 30px; border-radius: 50%; background: #e0e0e0; display: inline-block; }
+        .dot.active { background: #ff4d94; color: white; line-height: 30px; content: "✓"; }
+        .line { position: absolute; top: 55px; left: 10%; width: 80%; height: 2px; background: #e0e0e0; z-index: 1; }
+
+        .side-card { flex: 1; border: 1px solid #eee; border-radius: 12px; padding: 20px; height: fit-content; }
+        .map-img { width: 95%;height: 200px;       border-radius: 8px; margin: 10px auto; display: block; }
+    </style>
+    <div class="container">
+        <div class="main-card">
+            <div class="pink-header">{{ order.product_name }}</div>
+            <div class="progress-container">
+                <div class="line"></div>
+                <div class="step"><span class="dot {% if current_step >= 0 %}active{% endif %}">✓</span><p>Ordered</p></div>
+                <div class="step"><span class="dot {% if current_step >= 1 %}active{% endif %}">✓</span><p>Processing</p></div>
+                <div class="step"><span class="dot {% if current_step >= 2 %}active{% endif %}">✓</span><p>Shipped</p></div>
+                <div class="step"><span class="dot {% if current_step >= 3 %}active{% endif %}">✓</span><p>Out for Delivery</p></div>
+            </div>
+            <center><p>Your order is currently {{ order.get_status_display }} and will reach you by {{ order.reach_time }}</p></center>
+            <img src="{% static 'images/map1.png' %}" class="map-img">
+        </div>
+        
+        <div class="side-card">
+            <h4>Delivery Details</h4>
+            <p><small>Order Number</small><br><b>{{ order.order_number }}</b></p>
+            <p><small>Shipping Address</small><br>{{ order.address }}</p>
+            <p><small>Shipping Method</small><br>Standard Delivery (3-5 Business Days)</p>
+        </div>
+    </div>
+ <div class="container">
+        <div class="main-card">
+            <div class="pink-header">{{ order.product_name }}</div>
+            <div class="progress-container">
+                <div class="line"></div>
+                <div class="step"><span class="dot {% if current_step >= 0 %}active{% endif %}">✓</span><p>Ordered</p></div>
+                <div class="step"><span class="dot {% if current_step >= 1 %}active{% endif %}">✓</span><p>Processing</p></div>
+                <div class="step"><span class="dot {% if current_step >= 2 %}active{% endif %}">✓</span><p>Shipped</p></div>
+                <div class="step"><span class="dot {% if current_step >= 3 %}active{% endif %}">✓</span><p>Out for Delivery</p></div>
+            </div>
+            <center><p>Your order is currently {{ order.get_status_display }} and will reach you by {{ order.reach_time }}</p></center>
+            <img src="{% static 'images/map1.png' %}" class="map-img">
+        </div>
+        
+        <div class="side-card">
+            <h4>Delivery Details</h4>
+            <p><small>Order Number</small><br><b>{{ order.order_number }}</b></p>
+            <p><small>Shipping Address</small><br>{{ order.address }}</p>
+            <p><small>Shipping Method</small><br>Standard Delivery (3-5 Business Days)</p>
+        </div>
+    </div>
+
+{% endblock %}

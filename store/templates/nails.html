@@ -1,0 +1,212 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<style>
+    /* Layout styling to match the image provided */
+    .store-container { display: flex; gap: 25px; padding: 20px; background-color: #f9f9f9; font-family: 'Segoe UI', sans-serif; }
+    
+    /* Left Sidebar Filter */
+    .filter-sidebar { width: 260px; background: white; padding: 20px; border-radius: 12px; height: fit-content; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+    .filter-header { font-weight: bold; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+    details { border-bottom: 1px solid #f1f1f1; padding: 12px 0; }
+    summary { font-size: 14px; font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    summary::after { content: '▾'; color: #888; }
+    .filter-options { padding-top: 10px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: #555; }
+
+    /* Main Grid Area */
+    .main-grid-area { flex: 1; }
+    .grid-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #ddd; padding-bottom: 10px; }
+    
+    /* Sort Dropdown (Top Right) */
+    .sort-wrapper { position: relative; }
+    .sort-btn { background: white; border: 1px solid #ccc; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 14px; }
+    .sort-dropdown { display: none; position: absolute; right: 0; top: 100%; background: white; border: 1px solid #ddd; width: 180px; z-index: 100; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-radius: 4px; }
+    .sort-wrapper:hover .sort-dropdown { display: block; }
+    .sort-dropdown a { display: block; padding: 10px 15px; text-decoration: none; color: #333; font-size: 13px; border-bottom: 1px solid #f9f9f9; }
+    .sort-dropdown a:hover { background-color: #fdf2f7; color: #e80071; }
+
+    /* Product Cards */
+    .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+    .card { background: white; border-radius: 15px; border: 1px solid #eee; padding: 15px; transition: transform 0.2s, box-shadow 0.2s; position: relative; }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.08); }
+    .card-link { text-decoration: none; color: inherit; display: block; } /* Wrapper for first card */
+    
+    .prod-img { width: 100%; height: 180px; object-fit: contain; margin-bottom: 12px; }
+    .brand-name { font-weight: bold; font-size: 15px; color: #333; }
+    .prod-title { font-size: 12px; color: #666; height: 34px; margin: 5px 0; overflow: hidden; line-height: 1.4; }
+    .rating-box { color: #f4b400; font-size: 12px; margin-bottom: 8px; }
+    .price-tag { font-weight: 700; font-size: 16px; margin: 10px 0; }
+    
+    /* Buttons */
+    .card-footer01 { display: flex; gap: 10px; }
+    .btn-add { background: #e80071; color: white; border: none; padding: 10px; flex: 1; border-radius: 6px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+    .btn-add:hover { background: #c2005f; }
+    .btn-wish { background: white; border: 1px solid #e80071; color: #e80071; border-radius: 50%; width: 38px; height: 38px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+</style>
+
+<div class="store-container">
+    <!-- Sidebar Filter -->
+    <aside class="filter-sidebar">
+        <div class="filter-header">
+            <span>≡</span> Filter
+        </div>
+        <div class="filter-group">
+            <details open>
+                <summary>Brand</summary>
+                <div class="filter-options">
+                    <label><input type="checkbox"> Glowify</label>
+                    <label><input type="checkbox"> LuxeAura</label>
+                    <label><input type="checkbox"> Velveté</label>
+                    <label><input type="checkbox"> Elan Beauty</label>
+                    <label><input type="checkbox"> AuraCare</label>
+                </div>
+            </details>
+            <details><summary>Color</summary></details>
+            <details><summary>Discount</summary></details>
+            <details><summary>Price</summary></details>
+        </div>
+    </aside>
+
+    <!-- Main Grid Content -->
+    <main class="main-grid-area">
+        <div class="grid-header">
+            <h2 style="margin:0;">Lipsticks</h2>
+            <div class="sort-wrapper">
+                <button class="sort-btn">Sort By ≡</button>
+                <div class="sort-dropdown">
+                    <a href="#">Recommended</a>
+                    <a href="#">Top Rated</a>
+                    <a href="#">Price: Low to High</a>
+                    <a href="#">Price: High to Low</a>
+                    <a href="#">Discounted</a>
+                </div>
+            </div>
+        </div>
+
+        
+
+
+
+
+<div class="product-grid">
+    <!-- CARD 1: RENDERS TO ANOTHER PAGE -->
+    <!-- Replace '#' with the named URL from your urls.py -->
+<a href="{% url 'store:product_detail' 1 %}" class="card-link" style="text-decoration: none; color: inherit;">
+
+
+        <div class="card">
+            <img src="{% static 'images/nail1.png' %}" class="prod-img">
+            <div class="brand-name">Loreal</div>
+            <div class="prod-title">Classic nude shade with creamy</div>
+            <div class="rating-box">★ 4.8 (214 Reviews)</div>
+            <div class="price-tag">Price: ₹749</div>
+            <div class="card-footer01">
+                <button class="btn-add">View Details</button>
+                <button class="btn-wish">❤</button>
+            </div>
+        </div>
+    </a>
+
+    <!-- CARD 2: STANDARD CARD -->
+    <div class="card">
+        <img src="{% static 'images/nail2.png' %}" class="prod-img">
+        <div class="brand-name">Beromt</div>
+        <div class="prod-title">Rich plum tone with a soft satin</div>
+        <div class="rating-box">★ 4.5 (105 Reviews)</div>
+        <div class="price-tag">Price: ₹799</div>
+        <div class="card-footer01">
+            <button class="btn-add">Add to cart</button>
+            <button class="btn-wish">❤</button>
+        </div>
+    </div>
+
+    <!-- CARD 3: STANDARD CARD -->
+    <div class="card">
+        <img src="{% static 'images/nail3.png' %}" class="prod-img">
+        <div class="brand-name">Pep</div>
+        <div class="prod-title">Soft satin piunk formula</div>
+        <div class="rating-box">★ 4.7 (89 Reviews)</div>
+        <div class="price-tag">Price: ₹849</div>
+        <div class="card-footer01">
+            <button class="btn-add">Add to cart</button>
+            <button class="btn-wish">❤</button>
+        </div>
+    </div>
+
+    <!-- CARD 4: STANDARD CARD -->
+    <div class="card">
+        <img src="{% static 'images/nail4.png' %}" class="prod-img">
+        <div class="brand-name">Mermaid</div>
+        <div class="prod-title">Professional Waterproof HD Eyeliner</div>
+        <div class="rating-box">★ 4.6 (342 Reviews)</div>
+        <div class="price-tag">Price: ₹799</div>
+        <div class="card-footer01">
+            <button class="btn-add">Add to cart</button>
+            <button class="btn-wish">❤</button>
+        </div>
+    </div>
+
+    <!-- CARD 5: STANDARD CARD -->
+    <div class="card">
+        <img src="{% static 'images/nail5.png' %}" class="prod-img">
+        <div class="brand-name">Nivea</div>
+        <div class="prod-title">Hydrogel Under Eye Patches (Green Tea)</div>
+        <div class="rating-box">★ 4.9 (56 Reviews)</div>
+        <div class="price-tag">Price: ₹849</div>
+        <div class="card-footer01">
+            <button class="btn-add">Add to cart</button>
+            <button class="btn-wish">❤</button>
+        </div>
+    </div>
+
+    <!-- CARD 6: STANDARD CARD -->
+    <div class="card">
+        <img src="{% static 'images/nail6.png' %}" class="prod-img">
+        <div class="brand-name">Dhatri </div>
+        <div class="prod-title">Eyes On Me! 10-in-1 Eyeshadow Palette</div>
+        <div class="rating-box">★ 4.4 (1,205 Reviews)</div>
+        <div class="price-tag">Price: ₹799</div>
+        <div class="card-footer01">
+            <button class="btn-add">Add to cart</button>
+            <button class="btn-wish">❤</button>
+        </div>
+    </div>
+</div>
+</div>
+<!-- Simplified layout for the banner -->
+<style>
+    .banner {
+        background: linear-gradient(90deg, #ff80ab 0%, #e91e63 100%);
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        padding: 40px;
+        color: white;
+    }
+    .register-btn {
+        background: white;
+        color: #e91e63;
+        border: none;
+        padding: 10px 30px;
+        border-radius: 20px;
+        cursor: pointer;
+    }
+</style>
+
+<div class="banner">
+    <div class="image-side">
+        <!-- Add your woman-with-cream image here -->
+        <img src="{% static 'images/women.png' %}" alt="Beauty">
+    </div>
+    <div class="content-side">
+        <h2>Join our Beauty Circle</h2>
+        <p>Be the first to know about new arrivals...</p>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="email" name="email" placeholder="Enter Your Email">
+            <button type="submit" class="register-btn">Register</button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

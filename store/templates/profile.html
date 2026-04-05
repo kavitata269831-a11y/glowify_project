@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+        /* General Reset */
+        * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; }
+        body { background-color: #ffffff; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; }
+
+        /* Alert Message Styling */
+        .alert { padding: 15px; margin-bottom: 20px; border-radius: 8px; width: 80%; max-width: 400px; text-align: center; position: fixed; top: 20px; z-index: 1000; }
+        .alert-success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .alert-error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+
+        /* Layout Container */
+        .login-container { display: flex; align-items: center; justify-content: center; gap: 50px; width: 90%; max-width: 1000px; }
+        .illustration-side img { max-width: 100%; height: auto; }
+
+        /* Form Styling */
+        .form-side { background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); border-top: 4px solid #e91e63; width: 100%; max-width: 400px; }
+        .form-side h2 { margin-bottom: 20px; font-size: 22px; color: #333; text-align: center; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-size: 14px; color: #666; }
+        .form-group input, .form-group input[type="password"] { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; outline: none; }
+        
+        .form-footer { display: flex; justify-content: space-between; align-items: center; font-size: 13px; margin: 15px 0; }
+        .form-footer a { color: #00bcd4; text-decoration: none; }
+#msg-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.alert {
+    padding: 12px 20px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    animation: fadeOut 4s forwards; /* Disappears after 4 seconds */
+}
+
+/* Color for "success" messages */
+.success { background-color: #28a745; } 
+
+/* Color for "error" messages */
+.error { background-color: #dc3545; }
+
+@keyframes fadeOut {
+    0% { opacity: 1; transform: translateY(0); }
+    80% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-20px); display: none; }
+}
+
+        .login-btn { width: 100%; padding: 12px; border: none; border-radius: 8px; background-color: #e91e63; color: white; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .login-btn:hover { background-color: #c2185b; }
+.alert {
+    position: fixed;
+    top: 20px;
+    right: 20px; /* Positions it in the top right corner */
+    padding: 10px 20px;
+    background-color: #4CAF50; /* Green for success */
+    color: white;
+    border-radius: 5px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    z-index: 1000;
+    font-size: 14px;
+    animation: fadeout 3s forwards; /* Fades away automatically */
+}
+
+@keyframes fadeout {
+    0% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { opacity: 0; display: none; }
+}
+
+        .signup-text { text-align: center; margin-top: 20px; font-size: 14px; color: #666; }
+        .signup-text a { color: #00bcd4; font-weight: bold; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+    <!-- Django Success/Error Messages -->
+  <!-- Add this to display the message -->
+{% if messages %}
+    <div id="msg-container">
+        {% for message in messages %}
+            <div class="alert {{ message.tags }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+
+    <div class="login-container">
+        <!-- Left Side: Image -->
+        <div class="illustration-side">
+            <img src="{% static 'images/logimg.png'%}" alt="Illustration">
+        </div>
+
+        <!-- Right Side: Login Form -->
+        <div class="form-side">
+            <h2>Sign in to your Account</h2>
+            <form method="POST">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label>Email Id</label>
+                    <input type="text" name="username" placeholder="nar@gmail.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password" placeholder="Enter Password" required>
+                </div>
+                
+                <div class="form-footer">
+                    <label><input type="checkbox"> Remember me</label>
+                    <a href="#">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="login-btn">Login</button>
+            </form>
+
+            <p class="signup-text">Don't have an account? <a href="#">Signup</a></p>
+        </div>
+    </div>
+
+    <!-- Auto-hide alert after 3 seconds -->
+    <script>
+        setTimeout(() => {
+            const alerts = document.querySelectorAll('.alert');
+            alerts.forEach(alert => alert.style.display = 'none');
+        }, 3000);
+    </script>
+
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="category-page">
+    <!-- The title that changes based on the category clicked (e.g., Lipsticks) -->
+    <h1 class="category-title">{{ category.name }}</h1>
+    
+    <div class="product-grid">
+        {% for product in products %}
+            <div class="product-card">
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                <h3>{{ product.name }}</h3>
+                <p>${{ product.price }}</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+        {% empty %}
+            <p>No products found in this category.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

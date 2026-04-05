@@ -1,0 +1,297 @@
+ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; }
+        
+        /* Nav Bar Styling */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 50px;
+            border-bottom: 1px solid #eee;
+            background: #fff;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            margin: 0;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+        }
+
+        /* Dropdown Logic */
+        .dropdown { position: relative; }
+
+        .dropdown-menu {
+            display: none; /* Hidden by default */
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: #fff;
+            min-width: 180px;
+            box-shadow: 0px 8px 16px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            list-style: none;
+            padding: 10px 0;
+            z-index: 1000;
+        }
+
+        .dropdown-menu li a {
+            padding: 10px 20px;
+            display: block;
+            font-size: 14px;
+        }
+
+        .dropdown-menu li a:hover {
+            background-color: #f8f8f8;
+            color: #d63384; /* Glowify Pink */
+        }
+
+        /* Show menu when active class is added by JS */
+        .show { display: block; }
+
+        .brand { color: #d63384; font-weight: bold; font-size: 24px; text-decoration: none; }
+
+/* Container for both Logo and Text */
+.brand-container {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    gap: 10px; /* Space between logo and text */
+}
+
+/* Style for the uploaded image */
+.nav-logo {
+    height: 35px; /* Adjust height to fit your navbar */
+    width: auto;
+}
+
+/* Style for the Brand Name text */
+.brand-name {
+    color: #d63384; /* The pink color from your image */
+    font-size: 22px;
+    font-weight: bold;
+    font-family: sans-serif;
+}
+
+/* FOOTER */
+
+.footer{
+background:linear-gradient(45deg,#ff7aa2,#ff2c7d);
+color:white;
+padding:60px;
+}
+.footer-logo-img{
+width:120px;
+height:120px;
+border-radius:50%;
+background:white;
+padding:10px;
+margin-bottom:15px;
+}
+.footer-container{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:40px;
+}
+
+.footer h3{
+margin-bottom:15px;
+}
+
+.footer p{
+margin:8px 0;
+}
+
+.footer-social i{
+font-size:22px;
+margin-right:10px;
+}
+.hero-slider{
+position:relative;
+width:95%;
+margin:auto;
+overflow:hidden;
+border-radius:15px;
+}
+
+.slide{
+display:none;
+position:relative;
+}
+
+.slide-img{
+width:100%;
+height:450px;
+object-fit:cover;
+border-radius:15px;
+}
+
+.slide-content{
+position:absolute;
+top:40%;
+left:8%;
+color:#8b3a3a;
+}
+
+.slide-content h1{
+font-size:60px;
+font-family:cursive;
+}
+
+.slide-content h2{
+font-size:35px;
+margin-top:10px;
+}
+
+.shop-btn{
+display:inline-block;
+margin-top:20px;
+padding:12px 30px;
+background:#ff2c7d;
+color:white;
+text-decoration:none;
+border-radius:8px;
+}
+
+.prev, .next{
+position:absolute;
+top:50%;
+transform:translateY(-50%);
+background:white;
+border:none;
+font-size:25px;
+padding:10px;
+cursor:pointer;
+border-radius:50%;
+}
+
+.prev{
+left:10px;
+}
+
+.next{
+right:10px;
+}
+.about-section{
+padding:80px 10%;
+background:#f5f5f5;
+}
+
+.about-title{
+text-align:center;
+font-size:28px;
+margin-bottom:40px;
+}
+
+.about-container{
+display:flex;
+align-items:center;
+gap:60px;
+}
+
+.about-images{
+position:relative;
+width:400px;
+height:250px;
+}
+
+.swap-img{
+position:absolute;
+width:320px;
+border-radius:20px;
+transition:all 1s ease;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* LEFT IMAGE POSITION */
+.left-img{
+left:0;
+top:0;
+z-index:1;
+}
+
+/* RIGHT IMAGE POSITION */
+.right-img{
+right:0;
+bottom:0;
+z-index:2;
+}
+
+/* MOVE TO RIGHT */
+.move-right{
+left:130px;
+top:40px;
+z-index:2;
+}
+
+/* MOVE TO LEFT */
+.move-left{
+left:0;
+top:0;
+z-index:1;
+}
+
+.about-text{
+max-width:500px;
+font-size:15px;
+line-height:1.7;
+color:#555;
+}
+.ingredient-section{
+padding:80px 5%;
+background:#f4f4f4;
+}
+
+.ingredient-title{
+text-align:center;
+font-size:30px;
+margin-bottom:40px;
+}
+
+.slider{
+overflow:hidden;
+position:relative;
+}
+
+.slide-track{
+display:flex;
+gap:40px;
+width:calc(400px * 8);
+animation:scroll 20s linear infinite;
+}
+
+.card{
+width:380px;
+background:white;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 10px 20px rgba(0,0,0,0.15);
+}
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.card-info{
+padding:20px;
+text-align:center;
+}
+
+@keyframes scroll{
+
+0%{
+transform:translateX(0);
+}
+
+100%{
+transform:translateX(-50%);
+}
+
+}

@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+    .success-container {
+        text-align: center;
+        padding: 80px 20px;
+        font-family: 'Segoe UI', sans-serif;
+    }
+    .success-icon {
+        font-size: 60px;
+        color: #28a745;
+        margin-bottom: 20px;
+    }
+    .payment-id {
+        background: #f8f9fa;
+        padding: 10px;
+        border-radius: 5px;
+        display: inline-block;
+        margin: 20px 0;
+        color: #555;
+        border: 1px solid #eee;
+    }
+    .continue-btn {
+        display: inline-block;
+        background-color: #3399cc;
+        color: white;
+        padding: 15px 35px;
+        text-decoration: none;
+        border-radius: 30px;
+        font-weight: bold;
+        transition: 0.3s;
+        margin-top: 20px;
+    }
+    .continue-btn:hover {
+        background-color: #2677a1;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+</style>
+
+<div class="success-container">
+    <div class="success-icon">✔</div>
+    <h1>Payment Successful! 🎉</h1>
+    <p>Thank you for your purchase. Your order has been placed successfully.</p>
+    
+    <div class="payment-id">
+        <strong>Transaction ID:</strong> {{ payment_id }}
+    </div>
+
+    <br>
+    <!-- CONTINUE SHOPPING LINK -->
+    <a href="{% url 'store:home' %}" class="continue-btn">
+        Continue Shopping
+    </a>
+</div>
+
+<script>
+    // Optional: Clear the local storage cart after successful payment
+    localStorage.removeItem("cart");
+</script>
+{% endblock %}

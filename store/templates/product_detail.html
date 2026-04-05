@@ -1,0 +1,280 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="product-page">
+
+    <!-- LEFT IMAGE -->
+    <div class="product-left">
+        <img src="{% static 'images/cart1.png' %}" alt="Lipstick">
+    </div>
+
+
+    <!-- RIGHT CONTENT -->
+    <div class="product-right">
+
+        <h1>Cream Luxe Finish – Lipstick</h1>
+
+        <p class="rating">
+            ⭐ 4.8 (214 Reviews)
+        </p>
+
+        <h3 class="tagline">
+            Luxury. Comfort. Timeless Color.
+        </h3>
+
+        <p class="description">
+            Glowify Cream Luxe Finish Lipstick delivers rich, creamy color
+            with a smooth satin glow. Designed for women who love elegance
+            without dryness, this formula glides effortlessly and keeps your
+            lips soft, hydrated, and radiant all day.
+        </p>
+
+        <h3 class="price">Price: ₹749</h3>
+
+        <!-- SHADES -->
+        <h4>Shade</h4>
+
+        <div class="shade-container">
+            <span class="shade shade1 active"></span>
+            <span class="shade shade2"></span>
+            <span class="shade shade3"></span>
+            <span class="shade shade4"></span>
+            <span class="shade shade5"></span>
+        </div>
+
+
+        <!-- QUANTITY + CART -->
+        <div class="cart-area">
+
+            <div class="quantity-box">
+                <button onclick="decreaseQty()">−</button>
+                <input type="text" id="qty" value="1" readonly>
+                <button onclick="increaseQty()">+</button>
+            </div>
+
+            <a href="{% url 'store:cart' %}" class="add-cart">
+                Add to Cart
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= CSS ================= -->
+
+<style>
+
+.product-page{
+    display:flex;
+    gap:70px;
+    padding:60px;
+    background:#f3f3f3;
+}
+
+/* LEFT IMAGE */
+.product-left img{
+    width:520px;
+    border-radius:14px;
+}
+
+/* RIGHT SIDE */
+.product-right{
+    max-width:550px;
+}
+
+.product-right h1{
+    font-size:38px;
+    margin-bottom:10px;
+}
+
+.rating{
+    color:#555;
+    margin-bottom:15px;
+}
+
+.tagline{
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+.description{
+    color:#666;
+    line-height:1.7;
+}
+
+.price{
+    color:#e91e63;
+    margin:20px 0;
+}
+
+/* SHADES */
+.shade-container{
+    display:flex;
+    gap:12px;
+    margin:15px 0 30px;
+}
+
+.shade{
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    cursor:pointer;
+    border:2px solid transparent;
+}
+
+.active{
+    border:2px solid #e91e63;
+}
+
+.shade1{background:#e8a6a0;}
+.shade2{background:#e63946;}
+.shade3{background:#c97c6b;}
+.shade4{background:#d26a6a;}
+.shade5{background:#6d2e2e;}
+
+/* CART SECTION */
+.cart-area{
+    display:flex;
+    align-items:center;
+    gap:30px;
+}
+
+/* QUANTITY */
+.quantity-box{
+    background:#e0e0e0;
+    padding:10px 18px;
+    border-radius:12px;
+}
+
+.quantity-box button{
+    border:none;
+    background:none;
+    font-size:20px;
+    cursor:pointer;
+}
+
+.quantity-box input{
+    width:40px;
+    text-align:center;
+    border:none;
+    background:none;
+    font-size:18px;
+}
+
+/* ADD CART BUTTON */
+.add-cart{
+    background:#e91e63;
+    color:white;
+    padding:15px 45px;
+    border-radius:12px;
+    text-decoration:none;
+    font-weight:bold;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.add-cart:hover{
+    background:#d81b60;
+}
+
+</style>
+
+
+<!-- ================= JS ================= -->
+
+<script>
+
+function increaseQty(){
+    let qty = document.getElementById("qty");
+    qty.value = parseInt(qty.value) + 1;
+}
+
+function decreaseQty(){
+    let qty = document.getElementById("qty");
+    if(qty.value > 1){
+        qty.value = parseInt(qty.value) - 1;
+    }
+}
+
+</script>
+<div class="product-tabs">
+    <!-- Tab Navigation -->
+    <div class="tab-header">
+        <button class="tab-link active" onclick="openTab(event, 'Description')">Product Description</button>
+        <button class="tab-link" onclick="openTab(event, 'HowToUse')">How to Use</button>
+        <button class="tab-link" onclick="openTab(event, 'Benefits')">Benefits</button>
+    </div>
+
+    <!-- Section 1: Product Description -->
+    <div id="Description" class="tab-content active">
+        <h3>Luxury. Comfort. Timeless Color.</h3>
+        <p>Glowify Cream Luxe Finish Lipstick delivers rich, creamy color with a smooth satin glow. Designed for women who love elegance without dryness, this formula glides effortlessly and keeps your lips soft, hydrated, and radiant all day.</p>
+        <p>Perfect for everyday sophistication or evening glam.</p>
+        
+        <h4>Product Details</h4>
+        <ul>
+            <li>Net Weight: 3.5g</li>
+            <li>Finish: Cream Luxe (Satin Glow)</li>
+            <li>Skin Type: Suitable for all</li>
+            <li>Dermatologically Tested</li>
+        </ul>
+    </div>
+
+    <!-- Section 2: How to Use -->
+    <div id="HowToUse" class="tab-content">
+        <h3>Application Steps</h3>
+        <ol>
+            <li>Exfoliate your lips for a smooth canvas.</li>
+            <li>Apply a lip primer or light dab of foundation.</li>
+            <li>Outline your lips with a matching lip liner.</li>
+            <li>Apply the lipstick starting from the center of your upper lip.</li>
+        </ol>
+        
+        <h4>Pro Tips</h4>
+        <ul>
+            <li>Blot with a tissue for a more matte look.</li>
+            <li>Apply a second coat for intense color payoff.</li>
+        </ul>
+    </div>
+
+    <!-- Section 3: Benefits -->
+    <div id="Benefits" class="tab-content">
+        <h3>Why You'll Love It</h3>
+        <ol>
+            <li><strong>Long-lasting Wear:</strong> Stays vibrant for up to 8 hours.</li>
+            <li><strong>Hydrating Formula:</strong> Infused with Vitamin E and Jojoba oil.</li>
+            <li><strong>High Pigmentation:</strong> Full coverage in just one swipe.</li>
+            <li><strong>Non-Feathering:</strong> Formula stays put without bleeding into fine lines.</li>
+        </ol>
+    </div>
+</div>
+<style>
+    .tab-header {
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 20px;
+}
+.tab-link {
+    background: none;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 16px;
+    color: #333;
+}
+.tab-link.active {
+    color: #d63384; /* Pink color from screenshot */
+    border-bottom: 3px solid #d63384;
+}
+.tab-content {
+    display: none;
+}
+.tab-content.active {
+    display: block;
+}
+
+</style>
+{% endblock %}

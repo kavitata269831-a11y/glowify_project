@@ -1,0 +1,21 @@
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+    var options = {
+        "key": "{{ razorpay_key }}",
+        "amount": "{{ amount }}",
+        "currency": "INR",
+        "name": "Your Store Name",
+        "order_id": "{{ order_id }}",
+        "handler": function (response){
+            alert("Payment Successful! ID: " + response.razorpay_payment_id);
+            window.location.href = "/payment-success/";
+        },
+        "prefill": {
+            "name": "{{ full_name }}",
+            "contact": "{{ phone }}"
+        },
+        "theme": { "color": "#3399cc" }
+    };
+    var rzp1 = new Razorpay(options);
+    window.onload = function(){ rzp1.open(); };
+</script>
